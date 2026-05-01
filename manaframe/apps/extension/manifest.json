@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "ManaFrame MVP",
+  "version": "0.1.0",
+  "description": "Extract course links from Chuo University manaba home and display them in a popup.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["https://room.chuo-u.ac.jp/ct/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://room.chuo-u.ac.jp/ct/home*"],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ManaFrame"
+  }
+}

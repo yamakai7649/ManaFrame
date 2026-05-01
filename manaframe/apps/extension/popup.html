@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ManaFrame</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="hero">
+        <p class="eyebrow">ManaFrame</p>
+        <h1>manaba course extractor</h1>
+      </header>
+
+      <section class="stats">
+        <div class="stat-card">
+          <span class="stat-label">最終同期時刻</span>
+          <span class="stat-value" id="lastSyncedAt">未同期</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">取得した授業数</span>
+          <span class="stat-value" id="courseCount">0</span>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button id="refreshButton" type="button">再取得</button>
+        <button id="copyButton" type="button" class="secondary">JSONコピー</button>
+      </section>
+
+      <p id="message" class="message" aria-live="polite"></p>
+
+      <section class="course-section">
+        <div class="section-header">
+          <h2>授業一覧</h2>
+        </div>
+        <ul id="courseList" class="course-list"></ul>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
