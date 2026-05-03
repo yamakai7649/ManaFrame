@@ -51,7 +51,42 @@
         }, statusFromContainer(cell)));
       });
     });
+    console.log("ManaFrame [timetable]: " + courses.length + " courses", courses);
+    return courses;
+  }
 
+  function extractCoursesFromThumbnail(scrapedAt) {
+    var courses = [];
+    var cards = Array.from(document.querySelectorAll("div.coursecard-c"));
+
+    cards.forEach(function (card) {
+      var anchor = card.querySelector("div.course-card-title a[href]");
+      if (!anchor) return;
+      var href = anchor.getAttribute("href");
+      var courseId = courseIdFromHref(href);
+      if (!courseId) return;
+
+      var title = anchor.textContent.trim();
+      if (!title) return;
+
+      var yearEl = card.querySelector(".courseitemdetail-date");
+      var year = yearEl ? yearEl.textContent.trim().split(/\s/)[0] : null;
+      var teacherEl = card.querySelector(".courseitemdetail:not(.courseitemdetail-date)");
+      var teacher = teacherEl ? teacherEl.textContent.trim() : null;
+
+      courses.push(Object.assign({
+        courseId: courseId,
+        title: title,
+        url: new URL(href, window.location.href).toString(),
+        day: null,
+        period: null,
+        teacher: teacher,
+        year: year,
+        scrapedAt: scrapedAt,
+      }, statusFromContainer(card)));
+    });
+
+    console.log("ManaFrame [thumbnail]: " + courses.length + " courses", courses);
     return courses;
   }
 
@@ -84,7 +119,7 @@
         scrapedAt: scrapedAt,
       }, statusFromContainer(row)));
     });
-
+    console.log("ManaFrame [list]: " + courses.length + " courses", courses);
     return courses;
   }
 
@@ -108,21 +143,27 @@
         scrapedAt: scrapedAt,
       }, statusFromContainer(container)));
     });
-
+    console.log("ManaFrame [generic]: " + courses.length + " courses", courses);
     return courses;
   }
 
   function extractCourses() {
     var scrapedAt = new Date().toISOString();
+    var thumbnailCourses = extractCoursesFromThumbnail(scrapedAt);
     var timetableCourses = extractCoursesFromTimetable(scrapedAt);
     var listCourses = extractCoursesFromList(scrapedAt);
 
-    var seenIds = new Set(timetableCourses.map(function (c) { return c.courseId; }));
-    var uniqueListCourses = listCourses.filter(function (c) { return !seenIds.has(c.courseId); });
-    var combined = timetableCourses.concat(uniqueListCourses);
+    var seenIds = new Set();
+    var combined = [];
+    thumbnailCourses.concat(timetableCourses).concat(listCourses).forEach(function (c) {
+      if (!seenIds.has(c.courseId)) {
+        seenIds.add(c.courseId);
+        combined.push(c);
+      }
+    });
 
     if (combined.length === 0) {
-      console.log("ManaFrame: timetable/list extractors found nothing, trying generic sweep");
+      console.log("ManaFrame: all extractors found nothing, trying generic sweep");
       return extractCoursesGeneric(scrapedAt);
     }
 
