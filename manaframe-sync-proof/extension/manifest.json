@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "ManaFrame Sync Proof",
+  "version": "0.1.0",
+  "description": "技術成立性検証MVP: WebアプリからChrome拡張を呼び、manabaをfetch解析できるか確認する。",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://room.chuo-u.ac.jp/*"
+  ],
+  "externally_connectable": {
+    "matches": [
+      "http://localhost:*/*",
+      "http://127.0.0.1:*/*"
+    ]
+  }
+}
